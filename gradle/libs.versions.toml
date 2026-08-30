@@ -1,6 +1,7 @@
 [versions]
 kotlin = "2.4.0"
 compose = "1.12.0"
+compose-material3 = "1.12.0-alpha03"
 aurora = "3.0-SNAPSHOT"
 
 [plugins]
@@ -15,3 +16,4 @@ aurora-layout = { module = "org.pushing-pixels:aurora-layout", version.ref = "au
 compose-desktop = { module = "org.jetbrains.compose.desktop:desktop", version.ref = "compose" }
 compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose" }
 compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "compose" }
+compose-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "compose-material3" }

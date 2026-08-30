@@ -29,6 +29,7 @@ buildscript {
 
 repositories {
     google()
+    mavenLocal()
     mavenCentral()
     maven("https://packages.jetbrains.team/maven/p/cmp/dev/")
     maven("https://maven.pkg.jetbrains.space/kotlin/p/dokka/dev")
@@ -51,6 +52,7 @@ kotlin {
             dependencies {
                 api(libs.compose.runtime)
                 api(libs.compose.foundation)
+                api(libs.compose.material3)
                 api(compose.desktop.currentOs)
                 api(libs.aurora.layout)
             }

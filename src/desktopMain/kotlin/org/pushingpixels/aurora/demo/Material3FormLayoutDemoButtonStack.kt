@@ -30,25 +30,21 @@
 
 package org.pushingpixels.aurora.demo
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Row
-import androidx.compose.material.Button
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.material.MaterialTheme
-import androidx.compose.material.Text
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.*
+import org.pushingpixels.aurora.layout.builder.ButtonStack
+import org.pushingpixels.aurora.layout.factories.Paddings
 
 fun main() = application {
     val state = rememberWindowState(
         placement = WindowPlacement.Floating,
         position = WindowPosition.Aligned(Alignment.Center),
-        size = DpSize(220.dp, 150.dp)
+        size = DpSize(280.dp, 220.dp)
     )
 
     Window(
@@ -57,14 +53,13 @@ fun main() = application {
         onCloseRequest = ::exitApplication
     ) {
         MaterialTheme {
-            var text by remember { mutableStateOf("Hello, World!") }
-
-            Row(
-                horizontalArrangement = Arrangement.Center,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Button(onClick = { text = "Hello, Desktop!" }) {
-                    Text(text)
+            Material3FormCortex {
+                ButtonStack(modifier = Modifier.wrapContentSize(), padding = Paddings.Dialog) {
+                    button(text = "Start", action = { println("Start!") })
+                    unrelatedGap()
+                    button(text = "Pause", action = { println("Pause!") })
+                    relatedGap()
+                    button(text = "Stop", action = { println("Stop!") })
                 }
             }
         }
