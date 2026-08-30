@@ -50,13 +50,22 @@ kotlin {
     sourceSets {
         named("desktopMain") {
             dependencies {
+                api(compose.desktop.currentOs)
+                implementation(libs.compose.components.resources)
                 api(libs.compose.runtime)
                 api(libs.compose.foundation)
                 api(libs.compose.material3)
-                api(compose.desktop.currentOs)
                 api(libs.aurora.layout)
             }
         }
+    }
+}
+
+compose {
+    resources {
+        publicResClass = false
+        packageOfResClass = "org.pushingpixels.aurora.demo.resources"
+        generateResClass = always
     }
 }
 
