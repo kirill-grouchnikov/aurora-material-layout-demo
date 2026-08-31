@@ -35,13 +35,8 @@ import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.DpSize
@@ -77,9 +72,8 @@ fun main() = application {
                 ) {
                     append(
                         text = stringResource(Res.string.title),
-                        component = { builderModifier ->
+                        component = {
                             TextField(
-                                modifier = builderModifier,
                                 state = rememberTextFieldState(),
                                 label = { Text(stringResource(Res.string.title)) },
                                 lineLimits = TextFieldLineLimits.SingleLine,
@@ -90,9 +84,8 @@ fun main() = application {
 
                     append(
                         text = stringResource(Res.string.price),
-                        component = { builderModifier ->
+                        component = {
                             TextField(
-                                modifier = builderModifier,
                                 state = rememberTextFieldState(),
                                 label = { Text(stringResource(Res.string.price)) },
                                 lineLimits = TextFieldLineLimits.SingleLine,
@@ -103,17 +96,16 @@ fun main() = application {
 
                     append(
                         text = stringResource(Res.string.author),
-                        component = { builderModifier ->
+                        component = {
                             TextField(
-                                modifier = builderModifier,
                                 state = rememberTextFieldState(),
                                 label = { Text(stringResource(Res.string.author)) },
                                 lineLimits = TextFieldLineLimits.SingleLine,
                             )
                         })
 
-                    append(component = { builderModifier ->
-                        OutlinedButton(modifier = builderModifier, onClick = { println("Go!") }) {
+                    append(component = {
+                        OutlinedButton(onClick = { println("Go!") }) {
                             Text(text = "...", style = MaterialTheme.typography.labelLarge)
                         }
                     })
