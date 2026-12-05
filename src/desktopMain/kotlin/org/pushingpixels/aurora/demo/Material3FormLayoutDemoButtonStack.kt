@@ -37,7 +37,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.*
-import org.pushingpixels.aurora.layout.builder.ButtonStack
+import org.pushingpixels.aurora.layout.dsl.ButtonStack
 import org.pushingpixels.aurora.layout.factories.Paddings
 
 fun main() = application {
